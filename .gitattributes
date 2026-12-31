@@ -1,2 +1,23 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+
+# Dependencies
+node_modules/
+
+# Local private data and demo keys
+private-data/
+runtime/
+*.sqlite
+*.sqlite-*
+demo-keys.json
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
