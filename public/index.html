@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kavach · Black Clover</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/sample.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="rail">
+      <a class="brand" href="#desk"><img alt="" src="/assets/mark.svg" /><b>Kavach</b></a>
+      <div class="group">WORKSPACE</div>
+      <nav>
+        <a href="#desk"><i data-i="scan-line"></i>Payment desk</a>
+        <a href="#alerts"><i data-i="inbox"></i>Signed alert</a>
+        <a href="#ledger"><i data-i="receipt-text"></i>Receipts<span id="count">0</span></a>
+        <a href="#lab"><i data-i="flask-conical"></i>Test lab</a>
+      </nav>
+      <div class="rail-bottom">
+        <a class="help" href="#guide"><i data-i="circle-help"></i>How it works</a>
+        <div class="team">
+          <i data-i="clover"></i>
+          <div><small>TEAM</small><strong>Black Clover</strong></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <div class="pageId">
+          <i data-i="monitor"></i> Local workspace <span>/</span> <b id="crumb">Payment desk</b>
+        </div>
+        <div class="tools">
+          <a class="mobilehelp" href="#guide" aria-label="Help"><i data-i="circle-help"></i></a>
+          <label class="voice"
+            ><i data-i="volume-x" id="voiceIcon"></i
+            ><select id="voice" aria-label="Voice announcements">
+              <option value="">Voice off</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option></select
+            ><i data-i="chevron-down"></i
+          ></label>
+          <div class="badge"><b></b>Offline demo</div>
+        </div>
+      </header>
+      <div class="stage">
+        <div id="siteError" role="alert" hidden></div>
+        <section id="desk" class="page">
+          <div class="title">
+            <div>
+              <h1>Payment desk</h1>
+              <p>Compare a screenshot with a locally signed test alert.</p>
+            </div>
+            <button class="soft" id="new"><i data-i="plus"></i>New sample</button>
+          </div>
+          <div class="deskGrid">
+            <section class="panel inputPanel">
+              <div class="cap">
+                <h2><i data-i="image"></i>Payment screenshot</h2>
+                <button class="link" id="saveImg"><i data-i="download"></i>Save sample</button>
+              </div>
+              <div class="preview" id="drop">
+                <img id="shot" alt="Current practice screenshot" />
+                <div class="previewTools">
+                  <button id="upload"><i data-i="image-up"></i>Upload image</button
+                  ><small>PNG or JPG · up to 4 MB</small>
+                </div>
+                <input id="file" type="file" accept="image/png,image/jpeg" hidden />
+              </div>
+              <div class="label">Try a sample</div>
+              <div class="cases" id="cases">
+                <button data-kind="match" aria-pressed="true">Matching</button
+                ><button data-kind="amount">Edited amount</button
+                ><button data-kind="payee">Wrong shop</button
+                ><button data-kind="cropped">Cropped</button>
+              </div>
+            </section>
+            <div class="right">
+              <section class="ticket">
+                <div class="cap">
+                  <span><i data-i="mail"></i>Signed test alert</span
+                  ><a href="#alerts">Inspect <i data-i="arrow-up-right"></i></a>
+                </div>
+                <div class="balance" id="money">—</div>
+                <div class="seal">
+                  <i data-i="badge-check"></i><span id="signed">Checking signature…</span>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Reference (UTR)</dt>
+                    <dd id="utr">—</dd>
+                  </div>
+                  <div>
+                    <dt>Payee</dt>
+                    <dd id="payee">—</dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="panel form">
+                <div class="cap">
+                  <label for="order">Order ID</label
+                  ><button class="link" id="next"><i data-i="rotate-ccw"></i>Next order</button>
+                </div>
+                <input
+                  id="order"
+                  type="text"
+                  maxlength="30"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button class="primary" id="verify" disabled>
+                  <i data-i="shield-check"></i>Verify payment
+                </button>
+              </section>
+            </div>
+          </div>
+          <div id="result" class="panel result" aria-live="polite">
+            <i data-i="scan-line"></i>
+            <div>
+              <h3>Ready to scan</h3>
+              <p>
+                Choose a test image, then click Verify payment. A match records one demo receipt.
+              </p>
+            </div>
+          </div>
+          <div class="labLink">
+            <span>Want to test all six outcomes?</span
+            ><a href="#lab">Open test lab <i data-i="arrow-right"></i></a>
+          </div>
+        </section>
+        <section id="alerts" class="page" hidden>
+          <div class="title">
+            <div>
+              <h1>Signed alert</h1>
+              <p>Test whether a sample email has changed since Kavach signed it.</p>
+            </div>
+            <button class="soft" id="saveMail"><i data-i="download"></i>Save .eml</button>
+          </div>
+          <div class="panel padded">
+            <div class="cap">
+              <h2>Test message</h2>
+              <button class="link" id="restore">Restore sample</button>
+            </div>
+            <textarea spellcheck="false" id="raw" aria-label="Test email source"></textarea>
+            <div class="actions">
+              <button class="primary" id="mailcheck">Check signature</button
+              ><button class="soft" id="changed">Edit one digit</button
+              ><button class="soft" id="load">Load test .eml</button
+              ><input type="file" accept=".eml" id="mailfile" hidden />
+            </div>
+            <p id="message" role="status">
+              Only messages generated by this installation can pass. Editing this copy leaves the
+              original unchanged.
+            </p>
+          </div>
+        </section>
+        <section id="ledger" class="page" hidden>
+          <div class="title">
+            <div>
+              <h1>Receipts</h1>
+              <p>Every accepted demo payment has a signed entry.</p>
+            </div>
+            <button class="soft" id="audit"><i data-i="fingerprint"></i>Verify chain</button>
+          </div>
+          <div class="metrics">
+            <div><small>Demo total</small><strong id="sum">—</strong></div>
+            <div><small>Receipts</small><strong id="total">0</strong></div>
+            <div><small>Signature check</small><strong id="valid">—</strong></div>
+          </div>
+          <div class="panel padded">
+            <h2>Local history</h2>
+            <div id="rows"></div>
+          </div>
+        </section>
+        <section id="lab" class="page" hidden>
+          <div class="title">
+            <div>
+              <h1>Test lab</h1>
+              <p>Six checks using a separate practice ledger. Your receipts stay unchanged.</p>
+            </div>
+            <button class="primary" id="run"><i data-i="flask-conical"></i>Run six checks</button>
+          </div>
+          <div class="panel padded">
+            <div class="cap">
+              <h2>Screenshot checks</h2>
+              <strong id="score" aria-live="polite">0 / 6 passed</strong>
+            </div>
+            <div class="meter"><span id="meter"></span></div>
+            <div id="checks"></div>
+          </div>
+        </section>
+        <section id="guide" class="page" hidden>
+          <div class="title">
+            <div>
+              <h1>How it works</h1>
+              <p>Kavach · A Black Clover practice workspace</p>
+            </div>
+          </div>
+          <div class="panel padded guide">
+            <h2>Try a payment</h2>
+            <p>
+              On the Payment desk, select Matching and press Verify payment. Choose Next order and
+              verify the same image again. The second claim should be blocked. Choose New sample to
+              start with a fresh reference.
+            </p>
+            <h2>How the checks fit together</h2>
+            <p>
+              <b>1. Read the image.</b> Tesseract extracts the amount, the 12-digit reference and
+              the payee from the image on this computer. Missing or conflicting values stop the
+              check.
+            </p>
+            <p>
+              <b>2. Check the email.</b> The app signs a fictional alert with a local DKIM key. The
+              local verifier accepts only this test sender. Try editing the alert to see the
+              signature check fail.
+            </p>
+            <p>
+              <b>3. Match and record.</b> The reference, payee and amount must match. SQLite
+              prevents a reference or order from being recorded twice. Each receipt links to the
+              previous entry and carries a local signature.
+            </p>
+            <p>
+              <b>4. Audit the chain.</b> The Receipts page uses Web Crypto to check the signatures
+              and hashes. The signing keys belong to this installation. A local administrator can
+              change or replace local data and keys.
+            </p>
+            <h2>Demo limits</h2>
+            <p>
+              Use fictional samples only. Kavach has no bank connection and cannot confirm a
+              transfer. OCR can misread images. Receipts and test keys stay on this computer. Voice
+              announcements require a compatible offline system voice.
+            </p>
+          </div>
+        </section>
+        <footer>
+          <span><i data-i="lock-keyhole"></i>Sample data only. No real payments.</span
+          ><span>Team Black Clover &nbsp; / &nbsp; Kavach 1.0</span>
+        </footer>
+      </div>
+    </main>
+    <dialog id="newDialog">
+      <form id="generate">
+        <div class="cap">
+          <h2>New test alert</h2>
+          <button class="link" type="button" id="cancel" aria-label="Close">
+            <i data-i="x"></i>
+          </button>
+        </div>
+        <p>Generate a fresh test reference for books@demo.</p>
+        <label for="value">Amount in rupees</label
+        ><input required type="number" id="value" step=".01" min="1" max="99999.99" value="500" />
+        <button type="submit" class="primary">Create sample</button>
+      </form>
+    </dialog>
+  </body>
+</html>

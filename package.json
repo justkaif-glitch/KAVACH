@@ -1,0 +1,22 @@
+{
+  "name": "kavach-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kavach | Offline payment verification lab for Black Clover",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node src/start.cjs",
+    "test": "node --test tests/checks.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "lucide-static": "1.98.0",
+    "mailauth": "7.1.0",
+    "nodemailer": "11.4.1",
+    "tesseract.js": "7.0.0"
+  }
+}

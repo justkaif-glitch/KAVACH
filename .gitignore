@@ -1,0 +1,4 @@
+private-data/
+runtime/node.exe
+node_modules/
+*.log

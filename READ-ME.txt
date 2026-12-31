@@ -1,0 +1,100 @@
+KAVACH   /   TEAM BLACK CLOVER
+Offline practice app for Windows x64 | 1.0
+
+SABSE PEHLE
+
+Yeh ek AI-assisted learning prototype hai. Sirf dummy data use karo.
+Koi bank, wallet ya UPI network connect nahi hai. "Demo payment verified"
+ka matlab sirf itna hai ki sample image aur signed test alert match hue.
+Is app ke result ke basis par real payment accept ya goods release mat karo.
+
+WINDOWS PAR KAISE CHALAYEIN
+
+1. ZIP par right-click karo aur Extract All choose karo. Example destination
+   C:\PAYMENT hai. Aisa folder choose karo jisme tum files bana sakte ho.
+2. Extracted Kavach folder kholo. START.cmd par double-click karo. Windows
+   extension hide kar sakta hai. File ka naam START aur type Windows Command
+   Script dikhega. ZIP ke andar se START mat chalao.
+3. Black terminal window khuli rakho. Browser mein Payment desk khulna chahiye.
+   Agar browser nahi khula, Edge ya Chrome mein http://127.0.0.1:5188/ kholo.
+4. Bas itna hi. Node.js, OCR aur libraries ZIP mein hain. Install command,
+   login, AWS account ya internet ki zarurat nahi hai.
+5. Rokne ke liye terminal mein Ctrl+C dabao. Agar prompt aaye to Y aur Enter.
+   Dobara chalane ke liye wahi extracted START.cmd kholo.
+
+SABSE PEHLA DEMO
+
+- Test lab kholo. Run six checks dabao. Thodi der baad 6 / 6 passed aana
+  chahiye. Lab har baar alag temporary database banata hai.
+- Payment desk par New sample se 500 rupees ka alert banao. Har alert ka
+  alag 12-digit UTR hota hai. UTR yahan test payment ka reference number hai.
+- Matching select karo aur Verify payment dabao. Neeche demo result dekho.
+  Receipts mein ek receipt banegi.
+- Ab Next order dabao aur wahi image dobara verify karo. Already claimed
+  aayega. Wahi test credit doosre order ke liye use nahi hua.
+- Edited amount, Wrong shop aur Cropped bhi try karo. Har baar Verify payment
+  dabao. Naya valid example chahiye to New sample se fresh UTR banao.
+- Save sample se PNG save karo. Upload image se wahi PNG dobara select kar
+  sakte ho. Sirf clear fictional images, PNG/JPEG, max 4 MB aur 9 megapixels.
+  Image mein INR, shop ID aur UTR clear hone chahiye. OCR galti kar sakta hai.
+- Signed alert mein Check signature dabao. Phir Edit one digit dabao.
+  Check fail hona chahiye. Restore sample se saved text wapas milega.
+  Save .eml aur Load test .eml sirf is setup ke sample emails ke liye hain.
+- Receipts mein Verify chain dabao. Save JSON se receipt export hoti hai.
+- Voice off menu se Hindi ya English choose kar sakte ho. Sirf computer
+  par available offline voice chalti hai. Voice available na ho to bhi
+  saare checks screen par chalenge.
+
+AGAR KOI DIKKAT AAYE
+
+- Port 5188 busy hai aur pehle se Kavach khula hai to usi tab ko use karo.
+  Koi aur app ye port use kar rahi ho to usse pehchan kar normally close karo.
+- Page nahi khulta to START ki terminal window mein READY aur URL dekho.
+  Agar ZIP extract nahi hui ya files missing hain to poori ZIP fresh folder
+  mein extract karo. Security warning ko bypass ya protection disable mat karo.
+- TEST.cmd par double-click karne se 9 automatic tests chalenge. In tests
+  mein app ke saved receipts use nahi hote. End mein "pass 9" aur "fail 0"
+  expected hain. Ye Test lab ke 6 browser checks se alag hain.
+- Pehli scan slow ho sakti hai. OCR error aaye to New sample se fresh sample
+  banao. Do tabs mein alag sample banaye hon to page reload karo.
+
+DATA AUR LIMITS
+
+- Pehli start par private-data folder banta hai. Isme sample alerts,
+  receipts, local database aur private test keys rehti hain. Is folder ko
+  upload, publish ya share mat karo. Share karne ke liye fresh ZIP use karo.
+- Screenshot se text locally nikala jata hai. App raw uploaded images ko
+  database mein nahi rakhti. Sirf dummy samples use karo.
+- Local DKIM signature test sender ki hai. Demo keys is PC ke paas hain.
+  Koi real bank trust check, cloud key store ya payment settlement nahi hai.
+- One-time lock is local database tak limited hai. Copy ya fresh install ka
+  database alag ho sakta hai. Full local access wala insaan keys aur data
+  replace kar sakta hai. Yeh permanent ya tamper-proof audit system nahi hai.
+- Hackathon mein event ke AI aur prior-work rules check karo. Team ke khud ke
+  changes aur AI se bani cheezein clearly batao. Demo numbers ko bank ya
+  production performance ki tarah present mat karo.
+
+CODE KAHAN HAI
+
+VS Code mein File > Open Folder se extracted Kavach folder kholo.
+  public/index.html   pages, buttons aur labels
+  public/style.css    colours aur mobile layout
+  public/app.js       browser actions, voice aur Web Crypto verification
+  public/sample.js    watermarked test images
+  src/start.cjs       local server aur lab workflow
+  src/scan.cjs        Tesseract OCR aur field extraction
+  src/store.cjs       DKIM, SQLite, duplicate check aur receipt signatures
+  tests/checks.cjs    isolated tests, including 50 concurrent local calls
+  package-lock.json   exact library versions
+
+UI edit ke baad browser mein Ctrl+Shift+R dabao. Server code edit ke baad
+server stop karke START.cmd dobara chalao. node_modules aur runtime ko edit
+karne ki zarurat nahi hai. Extra tools ke bina launch ke liye saari files
+ek hi extracted folder mein rakho.
+
+Runtime includes Node.js 22.24.0 for Windows x64 and its license in runtime.
+Library metadata and license files are included with the packages. The app
+uses the English Tesseract model, Lucide icons, and Inter and Manrope fonts.
+Font and icon notices are in notices. For a developer installation with your
+own Node.js 22.24.0 and npm, use npm ci in a fresh source copy, then npm test
+and npm start. The portable Windows launch does not require npm.
